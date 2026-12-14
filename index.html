@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ELAY FOOTBALL24</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#0b1018;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:22px 16px;background:#111a25;
+ border-bottom:1px solid #263445;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;gap:10px;
+}
+.logo{font-size:21px;font-weight:900}
+.logo span{color:#32e58a}
+nav{display:flex;gap:18px;padding:15px;overflow:auto}
+nav a{color:#aab7c5;text-decoration:none;font-size:14px}
+nav a:hover{color:#32e58a}
+.hero{
+ margin:18px;padding:28px 20px;
+ border-radius:18px;
+ background:linear-gradient(135deg,#173c31,#101b29 70%);
+ border:1px solid #285c46;
+}
+.hero small{color:#32e58a;letter-spacing:2px}
+h1{font-size:34px;margin:15px 0}
+.hero p{color:#b8c5d0;line-height:1.6}
+.section{padding:12px 18px;margin:20px 0}
+.section h2{font-size:23px}
+.card{
+ background:#151f2c;border:1px solid #263648;
+ padding:17px;border-radius:14px;margin:12px 0;
+}
+.tag{color:#32e58a;font-size:12px;font-weight:bold}
+.muted{color:#9eacbc;line-height:1.5}
+.match{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;text-align:center;
+}
+.team{flex:1;font-weight:bold}
+.score{font-size:23px;font-weight:900;color:#32e58a}
+button{
+ background:#32e58a;color:#07140d;
+ border:0;padding:13px 18px;border-radius:9px;
+ font-weight:bold;font-size:14px;
+}
+button:active{transform:scale(.96)}
+.game-buttons{display:flex;gap:9px;flex-wrap:wrap}
+.game-buttons button{flex:1}
+#result{color:#32e58a;font-weight:bold;min-height:25px}
+footer{
+ text-align:center;padding:30px;color:#758395;
+ border-top:1px solid #263445;margin-top:35px;
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="logo">ELAY <span>FOOTBALL24</span></div>
+ <div style="color:#32e58a;font-size:12px">⚽ FOOTBALL WORLD</div>
+</header>
+
+<nav>
+ <a href="#home">Главная</a>
+ <a href="#news">Новости</a>
+ <a href="#matches">Матчи</a>
+ <a href="#games">Игры</a>
+</nav>
+
+<section class="hero" id="home">
+ <small>WELCOME TO FOOTBALL WORLD</small>
+ <h1>ФУТБОЛ.<br>БЕЗ ГРАНИЦ.</h1>
+ <p>Новости, матчи и футбольные игры.
+ Всё самое интересное в одном месте!</p>
+ <a href="#news"><button>Читать новости →</button></a>
+</section>
+
+<section class="section" id="news">
+ <h2>📰 Последние новости</h2>
+ <div class="card">
+  <div class="tag">ФУТБОЛЬНЫЕ НОВОСТИ</div>
+  <h3>Добро пожаловать на ELAY FOOTBALL24!</h3>
+  <p class="muted">Здесь будут публиковаться последние новости футбольного мира.</p>
+ </div>
+ <div class="card">
+  <div class="tag">ТРАНСФЕРЫ</div>
+  <h3>Мир футбольных трансферов</h3>
+  <p class="muted">Скоро здесь появятся новости о переходах футболистов.</p>
+ </div>
+</section>
+
+<section class="section" id="matches">
+ <h2>🏆 Результаты матчей</h2>
+ <p class="muted">Демонстрационные данные — не реальные результаты.</p>
+ <div class="card match">
+  <div class="team">⚪ Real Madrid</div>
+  <div class="score">2 : 1</div>
+  <div class="team">Barcelona 🔵</div>
+ </div>
+ <div class="card match">
+  <div class="team">🔴 Liverpool</div>
+  <div class="score">3 : 2</div>
+  <div class="team">Arsenal 🔴</div>
+ </div>
+</section>
+
+<section class="section" id="games">
+ <h2>🎮 Футбольные игры</h2>
+ <div class="card">
+  <div class="tag">MINI GAME</div>
+  <h3>⚽ Пенальти!</h3>
+  <p class="muted">Выбери направление удара и попробуй забить гол!</p>
+  <div class="game-buttons">
+   <button onclick="shoot('left')">← Лево</button>
+   <button onclick="shoot('center')">↑ Центр</button>
+   <button onclick="shoot('right')">Право →</button>
+  </div>
+  <p id="result">Выбери направление удара!</p>
+  <p>Голы: <span id="goals">0</span> |
+  Сейвы: <span id="saves">0</span></p>
+  <button onclick="resetGame()">Начать заново</button>
+ </div>
+</section>
+
+<footer>
+ <div class="logo">ELAY <span>FOOTBALL24</span></div>
+ <p>Твой футбольный мир ⚽</p>
+ <small>© 2026 ELAY FOOTBALL24</small>
+</footer>
+
+<script>
+let goals=0,saves=0;
+
+function shoot(direction){
+ const keeper=['left','center','right'];
+ const save=keeper[Math.floor(Math.random()*3)];
+
+ if(direction===save){
+  saves++;
+  document.getElementById('result').textContent='🧤 Вратарь отбил удар!';
+ }else{
+  goals++;
+  document.getElementById('result').textContent='⚽ ГОООООЛ!';
+ }
+
+ document.getElementById('goals').textContent=goals;
+ document.getElementById('saves').textContent=saves;
+}
+
+function resetGame(){
+ goals=0;saves=0;
+ document.getElementById('goals').textContent=0;
+ document.getElementById('saves').textContent=0;
+ document.getElementById('result').textContent='Новая игра! Выбирай направление!';
+}
+</script>
+
+</body>
+</html>
